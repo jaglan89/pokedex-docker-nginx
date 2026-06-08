@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  pokedex-app:
+    build: .
+    container_name: pokedex-container
+    ports:
+      - "8080:80"
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-ssl
+    ports:
+      - "8081:80"
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - pokedex-app
